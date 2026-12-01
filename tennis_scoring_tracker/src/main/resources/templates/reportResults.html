@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
+<head th:include="fragments/head :: headerFragment">
     <meta charset="UTF-8">
     <title>Tournament Results</title>
 </head>
 <body>
-
+<nav th:replace="fragments/navHeader :: navbar"></nav>
 <h1>Tournament Standings</h1>
 
 <h2 th:text="${tournament}"></h2>
@@ -50,6 +50,56 @@
 </form>
 
 <br>
+
+<h2>Player Set Win Percentages</h2>
+
+<div style="width: 700px; height: 400px;">
+    <canvas id="standingsChart"></canvas>
+</div>
+<script th:inline="javascript">
+
+    const playerStats = [[${standings}]];
+
+    const playerNames = playerStats.map(item => item.playerName);
+
+    const winPercentages = playerStats.map(item => item.setWinPercentage);
+
+    const ctx = document.getElementById('standingsChart');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: playerNames,
+            datasets: [{
+                label: 'Set Win Percentage (%)',
+                data: winPercentages,
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    min: 0,
+                    max: 100,
+                    title: {
+                        display: true,
+                        text: 'Percentage (%)'
+                    }
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Players'
+                    }
+                }
+            }
+        }
+    });
+
+</script>
 
 <a th:href="@{/report}">Back to Reports</a>
 

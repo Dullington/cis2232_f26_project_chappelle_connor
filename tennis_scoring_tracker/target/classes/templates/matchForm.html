@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
+<head th:include="fragments/head :: headerFragment">
     <title>Tennis Match Form</title>
 </head>
 <body>
-
+<nav th:replace="fragments/navHeader :: navbar"></nav>
 <h1>Add Tennis Match</h1>
 
 <form th:action="@{/matches/save}" th:object="${tennisMatch}" method="post">

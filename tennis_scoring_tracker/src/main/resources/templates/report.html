@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
+<head th:include="fragments/head :: headerFragment">
     <meta charset="UTF-8">
     <title>Tournament Report</title>
 </head>
 <body>
-
+<nav th:replace="fragments/navHeader :: navbar"></nav>
 <h1>Tournament Standings Report</h1>
 
 <form th:action="@{/report}" method="post">
