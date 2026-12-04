@@ -1,0 +1,46 @@
+type Query {
+    getAllMatches: [TennisMatch]
+}
+
+type TennisMatch {
+    id: ID
+    player1FirstName: String
+    player1LastName: String
+    player2FirstName: String
+    player2LastName: String
+    matchDate: String
+    createdDateTime: String
+    winnerName: String
+    tournamentName: String
+    courtSurface: String
+    setsPlayed: Int
+    player1SetsWon: Int
+    player2SetsWon: Int
+}
+type Mutation {
+    addMatch(match: TennisMatchInput!): TennisMatch
+}
+input TennisMatchInput {
+    player1FirstName: String!
+    player1LastName: String!
+    player1DateOfBirth: String
+    player2FirstName: String!
+    player2LastName: String!
+    player2DateOfBirth: String
+    matchDate: String!
+    tournamentName: String!
+    courtSurface: String!
+    setsPlayed: Int!
+    player1SetsWon: Int!
+    player2SetsWon: Int!
+    player1Aces: Int!
+    player1DoubleFaults: Int!
+    player1FirstServe: Int!
+    player1BreakPointsWon: Int!
+    player1TotalPointsWon: Int!
+    player2Aces: Int!
+    player2DoubleFaults: Int!
+    player2FirstServe: Int!
+    player2BreakPointsWon: Int!
+    player2TotalPointsWon: Int!
+}

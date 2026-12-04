@@ -1,0 +1,8 @@
+# Use this workspace to collaborate
+workspace:
+  id: 284a2620-8d02-47e0-85ab-158a8ab4db5a
+
+localResources:
+  specs:
+    - ../tennis_scoring_tracker/src/main/resources/graphql/skillsAssessment.graphqls
+    - ../tennis_scoring_tracker/target/classes/graphql/skillsAssessment.graphqls
