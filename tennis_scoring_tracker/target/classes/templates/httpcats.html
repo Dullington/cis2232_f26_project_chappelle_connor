@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:include="fragments/head :: headerFragment">
+    <meta charset="UTF-8">
+    <title>HTTP Status Cat</title>
+</head>
+<body>
+<nav th:replace="fragments/navHeader :: navbar"></nav>
+<h1>HTTP Status Cat </h1>
+
+<p>Enter an HTTP status code to find out what it means.</p>
+
+<form action="/http-cats" method="get">
+    <input type="number"
+           name="statusCode"
+           placeholder="Enter status code"
+           min="100"
+           max="599"
+           required>
+
+    <button type="submit">Find Code</button>
+</form>
+
+<p th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+<div th:if="${catUrl}">
+    <h2 th:text="'HTTP Status: ' + ${statusCode}"></h2>
+
+    <img th:src="${catUrl}"
+         alt="HTTP Status Cat"
+         style="max-width: 500px; width: 100%;">
+</div>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:include="fragments/head :: headerFragment">
+    <meta charset="UTF-8">
+    <title>Player Search</title>
+</head>
+<body>
+<nav th:replace="fragments/navHeader :: navbar"></nav>
+<h1>Tennis Player Search</h1>
+
+<form th:action="@{/player-search}" method="get">
+
+    <label for="search">Player Name:</label>
+
+    <input type="text"
+           id="search"
+           name="search"
+           placeholder="Enter a player's name"
+           required>
+
+    <button type="submit">Search</button>
+
+</form>
+<div th:if="${players != null}">
+
+    <h2>Search Results</h2>
+
+    <p th:if="${#lists.isEmpty(players)}">
+        No players found.
+    </p>
+
+    <div th:each="player : ${players}">
+
+        <h3 th:text="${player.name}"></h3>
+
+        <p>
+            Country:
+            <span th:text="${player.country}"></span>
+        </p>
+
+        <p>
+            Ranking:
+            <span th:text="${player.ranking}"></span>
+        </p>
+
+        <p>
+            Ranking Points:
+            <span th:text="${player.rankingPoints}"></span>
+        </p>
+
+        <p>
+            Tour:
+            <span th:text="${player.tour}"></span>
+        </p>
+
+        <p>
+            Playing Hand:
+            <span th:text="${player.hand}"></span>
+        </p>
+
+        <p>
+            Birthday:
+            <span th:text="${player.birthday}"></span>
+        </p>
+
+        <hr>
+
+    </div>
+
+</div>
+</body>
+</html>
