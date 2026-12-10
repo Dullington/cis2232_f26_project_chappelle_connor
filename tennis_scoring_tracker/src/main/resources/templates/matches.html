@@ -8,7 +8,17 @@
 <h1>Tennis Match Records</h1>
 
 <a th:href="@{/matches/new}">Add New Match</a>
+<form th:action="@{/matches}" method="get">
+    <label for="tournament">Search by Tournament:</label>
+    <input type="text"
+           id="tournament"
+           name="tournament"
+           th:value="${tournament}"
+           placeholder="Enter tournament name">
 
+    <button type="submit">Search</button>
+    <a th:href="@{/matches}">Clear Search</a>
+</form>
 <table border="1">
     <thead>
     <tr>
