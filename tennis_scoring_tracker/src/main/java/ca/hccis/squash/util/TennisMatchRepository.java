@@ -6,5 +6,5 @@ import java.util.List;
 
 @Repository
 public interface TennisMatchRepository extends JpaRepository<TennisMatch, Integer> {
-    List<TennisMatch> findByTournamentContainingIgnoreCase(String tournament);
+    List<TennisMatch> findByTournamentNameContainingIgnoreCase(String tournamentName);
 }

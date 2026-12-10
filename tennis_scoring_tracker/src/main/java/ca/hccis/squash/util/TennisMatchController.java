@@ -46,7 +46,7 @@ public class TennisMatchController {
             model.addAttribute("matches", tennisMatchRepository.findAll());
         } else {
             model.addAttribute("matches",
-                    tennisMatchRepository.findByTournamentContainingIgnoreCase(tournament));
+                    tennisMatchRepository.findByTournamentNameContainingIgnoreCase(tournament));
         }
 
         model.addAttribute("tournament", tournament);
